@@ -31,6 +31,7 @@ from .serializers import (
     DetalleCarritoSerializer,
     OrdenCompraSerializer,
     DetalleOrdenSerializer,
+    PerfilUpdateSerializer,
 )
 logger = logging.getLogger('security')
 
@@ -175,7 +176,18 @@ class UsuarioViewSet(viewsets.ModelViewSet):
         )
 
         return Response(status=status.HTTP_204_NO_CONTENT)
-
+    
+    @eliminar_mi_cuenta.mapping.patch
+    def actualizar_mi_perfil(self, request):
+        """
+        PATCH /api/usuarios/me/
+        Edita nombre, apellido y email del usuario autenticado.
+        El rol y la contraseña no se pueden cambiar desde acá.
+        """
+        serializer = PerfilUpdateSerializer(request.user, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(UsuarioSerializer(request.user).data, status=status.HTTP_200_OK)
 
 class ProductoViewSet(viewsets.ModelViewSet):
     """

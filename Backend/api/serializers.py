@@ -212,3 +212,15 @@ class OrdenCompraSerializer(serializers.ModelSerializer):
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField()
+
+class PerfilUpdateSerializer(serializers.ModelSerializer):
+    """Edición del propio perfil: el rol y la contraseña no se pueden cambiar acá."""
+
+    class Meta:
+        model  = Usuario
+        fields = ['nombre', 'apellido', 'email']
+
+    def validate_email(self, value):
+        if Usuario.objects.filter(email=value).exclude(pk=self.instance.pk).exists():
+            raise serializers.ValidationError('El email ya está registrado.')
+        return value
