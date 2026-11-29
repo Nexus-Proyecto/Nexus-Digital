@@ -77,7 +77,7 @@ class ProductoSerializer(serializers.ModelSerializer):
         model  = Producto
         fields = [
             'id_producto', 'nombre', 'descripcion',
-            'precio', 'stock', 'id_usuario', 'vendedor_nombre',
+            'precio', 'stock', 'id_usuario', 'vendedor_nombre', 'imagen',
         ]
 
     def get_vendedor_nombre(self, obj):
